@@ -50,6 +50,8 @@ func TestPodsForProvisioningRequest(t *testing.T) {
 				Finalizers: []string{},
 				OwnerReferences: []metav1.OwnerReference{
 					{
+						APIVersion: "autoscaling.x-k8s.io/v1",
+						Kind:       "ProvisioningRequest",
 						Controller: proto.Bool(true),
 						Name:       prName,
 					},
@@ -310,6 +312,8 @@ func TestPodsForProvisioningRequest(t *testing.T) {
 						Finalizers: []string{},
 						OwnerReferences: []metav1.OwnerReference{
 							{
+								APIVersion: "autoscaling.x-k8s.io/v1",
+								Kind:       "ProvisioningRequest",
 								Controller: proto.Bool(true),
 								Name:       "test-pr-name",
 							},

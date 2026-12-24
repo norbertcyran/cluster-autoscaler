@@ -66,8 +66,9 @@ func PodsForProvisioningRequest(pr *provreqwrapper.ProvisioningRequest) ([]*core
 // the scale-up simulation logic and number of logs lines emitted.
 func ownerReference(pr *provreqwrapper.ProvisioningRequest) *metav1.OwnerReference {
 	return &metav1.OwnerReference{
-		APIVersion: pr.APIVersion,
-		Kind:       pr.Kind,
+		// Not taken from the object, because typed clients clear its type when they decode it.
+		APIVersion: v1.SchemeGroupVersion.String(),
+		Kind:       "ProvisioningRequest",
 		Name:       pr.Name,
 		UID:        pr.UID,
 		Controller: proto.Bool(true),
